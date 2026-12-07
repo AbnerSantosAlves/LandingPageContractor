@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Presentation architecture
+- Keep the institutional experience in a single scrolling index route with reusable sections, since the brief specifies scroll-driven transitions and a connected visual narrative.
+- Centralize visual roles and motion styles in the global CSS, and use design-system Button variants for actions to keep presentation consistent.
+- Store demonstration media in asset pointers and label it explicitly; never represent generated interiors as completed client work.
+- Keep contact configuration separate from page content and do not create destination links until the owner supplies valid contact information.
