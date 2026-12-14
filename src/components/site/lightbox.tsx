@@ -99,7 +99,7 @@ export function Lightbox({
           <div className="lightbox-caption">
             {project.title}
             <span>
-              Imagem demonstrativa · {index + 1} de {projects.length}
+              Galeria de fotos · {index + 1} de {projects.length}
             </span>
           </div>
         </motion.div>

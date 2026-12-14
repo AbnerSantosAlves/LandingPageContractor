@@ -12,7 +12,7 @@ export function Brand() {
         <i />
       </span>
       <span className="brand-name">
-        Josué<span className="brand-tag">Pisos & Acabamentos</span>
+        Josué<span className="brand-tag">Pisos Vinílicos e Laminados</span>
       </span>
     </a>
   );

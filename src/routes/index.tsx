@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowDown,
@@ -20,31 +19,24 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { images, projects, services, steps } from "@/components/site/content";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import {
+  beforeAfterVideos,
+  galleryVideos,
+  images,
+  projects,
+  services,
+  steps,
+} from "@/components/site/content";
 import { Brand, QuoteButton, Reveal } from "@/components/site/shared";
 import { Lightbox } from "@/components/site/lightbox";
 import { siteConfig } from "@/lib/site-config";
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Josué | Instalação de Pisos Vinílicos e Laminados em São Paulo" },
-      {
-        name: "description",
-        content:
-          "Instalação profissional de pisos vinílicos, laminados, preparação do contrapiso e rodapés em São Paulo. Solicite seu orçamento com Josué pelo WhatsApp.",
-      },
-      { property: "og:title", content: "Josué | Pisos & Acabamentos em São Paulo" },
-      {
-        property: "og:description",
-        content:
-          "O acabamento que transforma seu ambiente. Instalação profissional de pisos com precisão nos detalhes.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
 const navigation = [
   { label: "Início", href: "#inicio" },
   { label: "Serviços", href: "#servicos" },
@@ -74,7 +66,7 @@ const differences = [
     text: "Escuta atenta e orientação para encontrar a solução ideal para o seu projeto.",
   },
 ];
-function Index() {
+export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -102,17 +94,30 @@ function Index() {
                 </a>
               ))}
             </nav>
-            <QuoteButton className="header-quote" />
-            <Button
-              variant="minimal"
-              size="icon"
-              className="mobile-toggle"
-              aria-label="Abrir menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen(true)}
-            >
-              <Menu />
-            </Button>
+            <div className="header-actions">
+              <a
+                className="header-instagram"
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Acesse o Instagram do Josué"
+                title="Instagram"
+              >
+                <Instagram aria-hidden="true" />
+                <span>Instagram</span>
+              </a>
+              <QuoteButton className="header-quote" />
+              <Button
+                variant="minimal"
+                size="icon"
+                className="mobile-toggle"
+                aria-label="Abrir menu"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen(true)}
+              >
+                <Menu />
+              </Button>
+            </div>
           </div>
         </div>
       </header>
@@ -248,11 +253,7 @@ function Index() {
                   <div className="service-image">
                     <img
                       src={service.image}
-                      alt={
-                        service.title === "Preparação do Contrapiso"
-                          ? "Preparação de contrapiso com ferramenta de nivelamento, imagem demonstrativa"
-                          : `${service.title}, imagem demonstrativa`
-                      }
+                      alt={service.imageAlt}
                       loading="lazy"
                     />
                     <span className="service-number">0{index + 1}</span>
@@ -269,48 +270,96 @@ function Index() {
         </section>
         <section id="projetos" className="section projects-section">
           <div className="shell">
-            <Reveal className="section-heading">
-              <div>
-                <div className="eyebrow">Inspiração em cada ambiente</div>
-                <h2>
-                  Cada detalhe
-                  <br />
-                  <em>faz a diferença.</em>
-                </h2>
-              </div>
-              <p className="section-description">
-                Texturas, encontros e acabamentos que valorizam o espaço. Inspire-se nas
-                possibilidades para o seu ambiente.
-              </p>
-            </Reveal>
-            <div className="gallery-grid">
-              {projects.map((project, index) => (
-                <Button
-                  variant="minimal"
-                  className="project"
-                  key={project.title}
-                  onClick={() => setPhotoIndex(index)}
-                  aria-label={`Ampliar fotografia: ${project.title}`}
-                >
-                  <img
-                    src={project.image}
-                    alt={`${project.title}, imagem demonstrativa`}
-                    loading="lazy"
+            <Carousel
+              className="gallery-carousel"
+              opts={{ align: "start", containScroll: "trimSnaps" }}
+              aria-label="Galeria de fotos e vídeos"
+            >
+              <Reveal className="section-heading gallery-heading">
+                <div>
+                  <div className="eyebrow">Registros do nosso trabalho</div>
+                  <h2>
+                    Cada detalhe
+                    <br />
+                    <em>faz a diferença.</em>
+                  </h2>
+                </div>
+                <p className="section-description">
+                  Fotos e vídeos de pisos, acabamentos e etapas de instalação.
+                </p>
+                <div className="gallery-controls">
+                  <CarouselPrevious
+                    variant="minimal"
+                    className="gallery-control"
+                    aria-label="Mídia anterior"
                   />
-                  <div className="project-overlay">
-                    <div>
-                      <h3>{project.title}</h3>
-                      <p>{project.category}</p>
+                  <CarouselNext
+                    variant="minimal"
+                    className="gallery-control"
+                    aria-label="Próxima mídia"
+                  />
+                </div>
+              </Reveal>
+              <CarouselContent className="gallery-track">
+                {projects.map((project, index) => (
+                  <CarouselItem className="gallery-slide" key={project.title}>
+                    <Button
+                      variant="minimal"
+                      className="project"
+                      onClick={() => setPhotoIndex(index)}
+                      aria-label={`Ampliar fotografia: ${project.title}`}
+                    >
+                      <img src={project.image} alt={`${project.title} da galeria`} loading="lazy" />
+                      <div className="project-overlay">
+                        <div>
+                          <h3>{project.title}</h3>
+                          <p>{project.category}</p>
+                        </div>
+                        <ArrowUpRight />
+                      </div>
+                    </Button>
+                  </CarouselItem>
+                ))}
+                {galleryVideos.map((video) => (
+                  <CarouselItem className="gallery-slide" key={video.source}>
+                    <div className="project project-video">
+                      <video
+                        src={video.source}
+                        controls
+                        preload="metadata"
+                        playsInline
+                        aria-label={video.title}
+                      />
+                      <span className="project-video-label">{video.title}</span>
                     </div>
-                    <ArrowUpRight />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+            <p className="gallery-note">Fotos e vídeos da galeria de Josué.</p>
+            <div className="before-after">
+              <div className="before-after-heading">
+                <div>
+                  <div className="eyebrow">A transformação em detalhes</div>
+                  <h3>Resultado antes e depois</h3>
+                </div>
+                <p>Veja a diferença que uma instalação cuidadosa faz no ambiente.</p>
+              </div>
+              <div className="before-after-grid">
+                {beforeAfterVideos.map((video) => (
+                  <div className="before-after-card" key={video.title}>
+                    <video
+                      src={video.source}
+                      controls
+                      preload="metadata"
+                      playsInline
+                      aria-label={`Resultado ${video.title.toLowerCase()}`}
+                    />
+                    <span className="before-after-label">{video.title}</span>
                   </div>
-                </Button>
-              ))}
+                ))}
+              </div>
             </div>
-            <p className="gallery-note">
-              <span className="text-primary">*</span> Imagens demonstrativas. O portfólio de
-              trabalhos realizados será apresentado em breve.
-            </p>
           </div>
         </section>
         <section id="diferenciais" className="section shell">
@@ -449,7 +498,7 @@ function Index() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle /> (11) 95370-3277
+                <MessageCircle /> {siteConfig.whatsappDisplayNumber}
               </a>
               <a
                 className="footer-contact"

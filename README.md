@@ -1,24 +1,21 @@
-# Josue Piso Perfeito
+# Josué | Pisos & Acabamentos
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/660f9eba-8206-4315-beb8-f7207f9f5da4).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Single-page React and TypeScript website built with Vite.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Production
+
+```sh
+npm run typecheck
+npm run lint
+npm run build
+```
+
+The static production site is generated in `dist/`. Upload the contents of that
+folder to the public directory of your Hostinger hosting account.
